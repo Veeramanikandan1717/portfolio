@@ -356,3 +356,32 @@ h2.landing-info-h2 {
     font-size: 75px;
   }
 }
+
+/* Name on one line, sized to the column so it never wraps. */
+.landing-intro h1 {
+  white-space: nowrap;
+  font-size: min(40px, 6.6vw);
+  line-height: 1.15;
+  margin-top: 6px;
+}
+.landing-intro h1 span {
+  color: var(--accentColor);
+  font-weight: 300;
+}
+/* Role: small label + one rotating word, mirroring the name block. */
+.landing-info h3 {
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.landing-info h2 {
+  margin: 6px 0 0;
+}
+@media screen and (min-width: 1025px) {
+  .landing-intro h1 {
+    font-size: 2.1vw;
+  }
+  .landing-intro,
+  .landing-info {
+    top: 50%;
+  }
+}

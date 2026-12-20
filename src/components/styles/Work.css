@@ -208,3 +208,46 @@
     height: auto;
   }
 }
+
+/* Two projects: equal columns that fill the width, one divider between them,
+   no horizontal scroll. Stacked on narrow screens. */
+.work-section {
+  height: auto;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+.work-flex {
+  margin-left: 0;
+  padding-right: 0;
+  height: auto;
+}
+.work-flex .work-box {
+  flex: 1 1 0;
+  width: auto;
+}
+.work-flex .work-box:first-child {
+  padding-left: 0;
+}
+.work-flex .work-box:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+@media only screen and (max-width: 900px) {
+  .work-section {
+    min-height: 0;
+  }
+  .work-flex {
+    flex-direction: column;
+  }
+  .work-flex .work-box,
+  .work-flex .work-box:nth-child(even) {
+    flex-direction: column;
+    padding: 40px 0;
+    gap: 30px;
+    border-right: none;
+    border-bottom: 1px solid #363636;
+  }
+  .work-flex .work-box:last-child {
+    border-bottom: none;
+  }
+}

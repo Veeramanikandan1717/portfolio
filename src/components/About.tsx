@@ -6,9 +6,9 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I'm an AI Engineer with 2 years of experience building production RAG
+          systems and LangGraph agents on OpenAI, Claude and Gemini, backed by
+          Python, NestJS, PostgreSQL (pgvector) and BullMQ.
         </p>
       </div>
     </div>

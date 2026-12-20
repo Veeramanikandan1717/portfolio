@@ -6,6 +6,25 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
+const projects = [
+  {
+    name: "Enterprise Knowledge Base for AI Agents",
+    category: "Konnectify · Production RAG",
+    tools:
+      "Multi-tenant hybrid search (pgvector HNSW + Postgres full-text, fused with RRF), parent-child chunking with Contextual Retrieval, async BullMQ ingestion, groundedness checks. Python, NestJS, PostgreSQL, Redis, LangGraph.",
+    image: "/images/work-knowledge-base.svg",
+    alt: "Architecture of the enterprise knowledge base: ingestion pipeline and hybrid retrieval",
+  },
+  {
+    name: "RAG Chat AI Assistant",
+    category: "Wise Work · Chat assistant",
+    tools:
+      "Document ingestion, semantic search and a user-selectable vector database, grounding LLM answers in external knowledge sources. Python, LangChain.",
+    image: "/images/work-rag-assistant.svg",
+    alt: "Architecture of the RAG chat assistant: ingestion, vector store and semantic search",
+  },
+];
+
 const Work = () => {
   useGSAP(() => {
   let translateX: number = 0;
@@ -23,6 +42,8 @@ const Work = () => {
   }
 
   setTranslateX();
+  // With few cards they may already fit on screen: then there is nothing to scroll.
+  if (translateX <= 0) return;
 
   let timeline = gsap.timeline({
     scrollTrigger: {
@@ -53,21 +74,21 @@ const Work = () => {
           My <span>Work</span>
         </h2>
         <div className="work-flex">
-          {[...Array(6)].map((_value, index) => (
-            <div className="work-box" key={index}>
+          {projects.map((project, index) => (
+            <div className="work-box" key={project.name}>
               <div className="work-info">
                 <div className="work-title">
                   <h3>0{index + 1}</h3>
 
                   <div>
-                    <h4>Project Name</h4>
-                    <p>Category</p>
+                    <h4>{project.name}</h4>
+                    <p>{project.category}</p>
                   </div>
                 </div>
                 <h4>Tools and features</h4>
-                <p>Javascript, TypeScript, React, Threejs</p>
+                <p>{project.tools}</p>
               </div>
-              <WorkImage image="/images/placeholder.webp" alt="" />
+              <WorkImage image={project.image} alt={project.alt} />
             </div>
           ))}
         </div>

@@ -90,11 +90,3 @@ a.contact-social {
     width: calc(100% - 25px);
   }
 }
-.contact-credit {
-  font-size: 14px;
-  opacity: 0.6;
-  margin: 10px 0 0;
-}
-.contact-credit a {
-  text-decoration: underline;
-}

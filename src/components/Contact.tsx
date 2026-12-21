@@ -50,18 +50,8 @@ const Contact = () => {
           </div>
           <div className="contact-box">
             <h2>
-              Built by <br /> <span>Veeramanikandan S</span>
+              Built by <br /> Veeramanikandan S
             </h2>
-            <p className="contact-credit">
-              Design based on{" "}
-              <a
-                href="https://github.com/MoncyDev/Portfolio-Website"
-                target="_blank"
-                data-cursor="disable"
-              >
-                Moncy Yohannan's portfolio
-              </a>
-            </p>
             <h5>
               <MdCopyright /> {new Date().getFullYear()}
             </h5>
